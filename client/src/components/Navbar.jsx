@@ -1,31 +1,19 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { IMAGES } from '../constants/images';
 import { useAuth } from '../auth';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
   return (
-    <header className="site-header">
-      <img src={IMAGES.banner} alt="Royal Rumble 2027" className="site-banner" />
+    <header className="site-header nav-modern">
+      <Link to="/" className="brand-lockup"><img src={IMAGES.banner} alt="Rumble Atlas" /><span>RUMBLE <b>ATLAS</b></span></Link>
       <nav>
-        {user ? (
-          <>
-        <NavLink to="/" end className={({ isActive }) => isActive ? 'active' : ''}>Home</NavLink>
-        <NavLink to="/wrestlers" className={({ isActive }) => isActive ? 'active' : ''}>Wrestlers</NavLink>
-        <NavLink to="/builder" className={({ isActive }) => isActive ? 'active' : ''}>Builder</NavLink>
-        <NavLink to="/predictions" className={({ isActive }) => isActive ? 'active' : ''}>AI Predict</NavLink>
-        <NavLink to="/simulate" className={({ isActive }) => isActive ? 'active' : ''}>Simulate</NavLink>
-        <NavLink to="/results" className={({ isActive }) => isActive ? 'active' : ''}>Results</NavLink>
-          </>
-        ) : (
-          <NavLink to="/login" className={({ isActive }) => isActive ? 'active' : ''}>Sign In</NavLink>
-        )}
-        {user && (
-          <span className="nav-user">
-            {user.email}
-            <button type="button" className="link-btn" onClick={logout}>Sign out</button>
-          </span>
-        )}
+        {user ? <>
+          <NavLink to="/" end>Home</NavLink><NavLink to="/wrestlers">Wrestlers</NavLink><NavLink to="/builder">Builder</NavLink><NavLink to="/predictions">AI Predict</NavLink><NavLink to="/simulate">Simulate</NavLink><NavLink to="/results">Results</NavLink>
+          <span className="nav-user">{user.email}</span><button type="button" className="nav-login" onClick={logout}>Sign out</button>
+        </> : <>
+          <a href="#features">Experience</a><a href="#how-it-works">How it works</a><NavLink className="nav-login" to="/login">Sign in <span>↗</span></NavLink>
+        </>}
       </nav>
     </header>
   );
